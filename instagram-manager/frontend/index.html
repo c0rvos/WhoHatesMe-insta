@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Follower Manager</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="text-center my-5">
+            <h1 class="display-4 text-white mb-3">
+                <i class="fab fa-instagram"></i> Instagram Manager
+            </h1>
+            <p class="lead text-white-50">Gérez vos abonnements Instagram facilement</p>
+        </div>
+
+        <!-- Login Section -->
+        <div id="login-section" class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-lg">
+                    <div class="card-body p-4">
+                        <h3 class="card-title mb-4">
+                            <i class="fas fa-sign-in-alt"></i> Connexion
+                        </h3>
+                        <div class="mb-3">
+                            <label class="form-label">Nom d'utilisateur</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" id="username" class="form-control" placeholder="@username">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mot de passe</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" id="password" class="form-control" placeholder="••••••••">
+                            </div>
+                        </div>
+                        <button onclick="login()" class="btn btn-primary w-100 btn-lg">
+                                <i class="fas fa-sign-in-alt"></i> Se connecter
+                            </button>
+                        <div id="login-message" class="mt-3"></div>
+                        <details class="mt-3">
+                            <summary class="text-muted" style="font-size: 0.9rem; cursor: pointer;">
+                                🔑 Bloqué (« version obsolète ») ? Connexion par sessionid
+                            </summary>
+                            <div class="mb-2 mt-2">
+                                <input type="text" id="sessionid" class="form-control"
+                                       placeholder="Valeur du cookie sessionid (F12 → Application → Cookies → instagram.com)">
+                            </div>
+                            <button onclick="loginWithSession()" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-key"></i> Se connecter via sessionid
+                            </button>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2FA Section -->
+        <div id="twofa-section" class="row justify-content-center" style="display:none;">
+            <div class="col-md-6">
+                <div class="card shadow-lg">
+                    <div class="card-body p-4">
+                        <h3 class="card-title mb-4">
+                            <i class="fas fa-shield-alt"></i> Authentification 2FA
+                        </h3>
+                        <p class="text-muted">Entrez le code à 6 chiffres de votre application d'authentification</p>
+                        <div class="mb-3">
+                            <input type="text" id="twofa-code" class="form-control form-control-lg text-center"
+                                   placeholder="000000" maxlength="6" style="letter-spacing: 10px; font-size: 24px;">
+                        </div>
+                        <button onclick="verify2FA()" class="btn btn-primary w-100 btn-lg">
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Section -->
+        <div id="main-section" style="display:none;">
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-md-6 mb-4">
+                    <!-- Stats Card -->
+                    <div class="card shadow-lg mb-4">
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <i class="fas fa-chart-bar"></i> Statistiques
+                            </h4>
+                            <button onclick="analyzeFollowers()" class="btn btn-success w-100 mb-3" id="analyze-btn">
+                                <i class="fas fa-sync-alt"></i> Analyser les abonnements
+                            </button>
+                            <div id="stats"></div>
+                        </div>
+                    </div>
+
+                    <!-- Protected Accounts Card -->
+                    <div class="card shadow-lg">
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <i class="fas fa-shield-alt"></i> Comptes Protégés
+                            </h4>
+                            <button onclick="viewProtected()" class="btn btn-secondary w-100 mb-3">
+                                <i class="fas fa-list"></i> Voir les protections
+                            </button>
+                            <div id="protected-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-md-6">
+                    <!-- Non-Followers Card -->
+                    <div class="card shadow-lg">
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <i class="fas fa-user-times"></i> Non-Abonnés
+                            </h4>
+                            <div id="results" class="mb-3"></div>
+                            <div id="actions" style="display:none;">
+                                <div class="d-grid gap-2">
+                                    <button onclick="unfollowSelected()" class="btn btn-danger">
+                                        <i class="fas fa-user-minus"></i> Désabonner sélectionnés (<span id="selected-count">0</span>)
+                                    </button>
+                                    <button onclick="addToProtected()" class="btn btn-warning">
+                                        <i class="fas fa-shield-alt"></i> Protéger sélectionnés
+                                    </button>
+                                    <button onclick="clearSelection()" class="btn btn-secondary">
+                                        <i class="fas fa-times"></i> Annuler sélection
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <!-- App JS -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

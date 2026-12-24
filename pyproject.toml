@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "whohateme"
+version = "0.1.0"
+description = "A local Instagram follower manager with web and desktop interfaces"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.14",
+    "instagrapi==3.2.26",
+    "pydantic==2.12.5",
+    "python-dotenv==1.0.0",
+    "uvicorn[standard]==0.35.0",
+]
+
+[project.optional-dependencies]
+desktop = ["customtkinter==5.2.1", "packaging"]
+test = ["httpx==0.28.1"]
+
+[project.scripts]
+whohateme = "api_server:main"
+whohateme-desktop = "main:main"
+
+[project.urls]
+Repository = "https://github.com/c0rvos/WhoHateMe--insta"
+
+[tool.hatch.build.targets.wheel]
+only-include = [
+    "instagram-manager/api_server.py",
+    "instagram-manager/config.py",
+    "instagram-manager/main.py",
+    "instagram-manager/app",
+    "instagram-manager/frontend",
+]
+sources = ["instagram-manager"]

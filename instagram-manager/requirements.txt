@@ -1,0 +1,3 @@
+# Run from this directory: python -m pip install -r requirements.txt
+# Dependencies are defined in the repository's pyproject.toml.
+-e ..[desktop]
