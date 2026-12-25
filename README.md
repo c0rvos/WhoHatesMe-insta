@@ -13,24 +13,6 @@ The application provides web and desktop interfaces, both available in French.
 - **Local Data Storage** — Keep sessions and protected accounts on your device.
 - **Web & Desktop Interfaces** — Choose how you want to use the application.
 
-## Windows Installation
-
-### Option 1: Download the Desktop Application
-
-Download the latest Windows x64 executable:
-
-[**Download WhoHateMe for Windows**](https://github.com/c0rvos/WhoHateMe--insta/releases/latest/download/WhoHateMe-Windows-x64.exe)
-
-1. Download the executable.
-2. Double-click `WhoHateMe-Windows-x64.exe`.
-3. Start using the application.
-
-No Python, Git, or additional installation is required.
-
-**Note:** The executable is unsigned, so Windows SmartScreen may display a security warning.
-
-### Option 2: Run the Web Application
-
 Requirements:
 - Python 3.12 or newer
 - Git
