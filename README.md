@@ -1,4 +1,4 @@
-# WhoHateMe — Instagram Follower Manager
+# WhoHatesMe — Instagram Follower Manager
 
 A local Instagram follower management tool that helps you compare your followers and following, identify accounts that don't follow you back, protect important accounts, and manage unfollowing.
 
